@@ -178,6 +178,11 @@ One log source can mislead, so a hit worth acting on gets a second look:
 - If the second source shows nothing, say so plainly and check the time range and field names there before deciding the first hit was wrong.
 - A single source hit that cannot be confirmed anywhere else is still worth recording, but mark it as unconfirmed so the next shift does not treat it as proven.
 
+## Keeping the test event list current
+
+Every detection in the labs leans on a known test event, so keep a list of them in one place: the host that runs it, the time it was run, and what the search should return. When a query changes or a log source changes, run the list again before trusting the new results. A test event that stops firing means the lab, not the network, has changed, and the write-up should say which test event was checked and when.
+
+
 ---
 
 ## 🧰 Tools Used
