@@ -182,6 +182,10 @@ One log source can mislead, so a hit worth acting on gets a second look:
 
 Every detection in the labs leans on a known test event, so keep a list of them in one place: the host that runs it, the time it was run, and what the search should return. When a query changes or a log source changes, run the list again before trusting the new results. A test event that stops firing means the lab, not the network, has changed, and the write-up should say which test event was checked and when.
 
+## Rerunning a lab before writing it up as done
+
+A detection that fires once has not yet proven it is reliable. Run the same lab a second time on a different day, with the same query, log source, and time range shape, and compare the two runs. If both runs agree, note both run dates in the write-up. If the second run differs, treat the difference as part of the finding and check it the same way as any rerun that changes a result, before the lab is called done.
+
 
 ---
 
