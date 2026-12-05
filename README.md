@@ -187,6 +187,16 @@ Every detection in the labs leans on a known test event, so keep a list of them 
 A detection that fires once has not yet proven it is reliable. Run the same lab a second time on a different day, with the same query, log source, and time range shape, and compare the two runs. If both runs agree, note both run dates in the write-up. If the second run differs, treat the difference as part of the finding and check it the same way as any rerun that changes a result, before the lab is called done.
 
 
+## When a test event cannot be run
+
+Sometimes the known test event is not available: the test host is offline, the tool that makes the event is uninstalled, or the test account is locked. When that happens, say so in the write-up and do not mark the lab as checked:
+
+- Note which test event could not run and why, so the gap is visible.
+- Do not call the detection verified on a run where its test event never fired. A quiet search with no working test event proves nothing.
+- Rerun the test event as soon as it is available again, and record the new run date next to the old note.
+
+A lab held for a missing test event is honest work in progress, not a finished lab.
+
 ---
 
 ## 🧰 Tools Used
