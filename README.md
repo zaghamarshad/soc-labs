@@ -197,6 +197,10 @@ Sometimes the known test event is not available: the test host is offline, the t
 
 A lab held for a missing test event is honest work in progress, not a finished lab.
 
+## When a detection fires on the lab host only
+
+A hit that shows up only on the test host is often the test event itself or other lab traffic, not real activity. Before counting it, check the host, the time, and whether a test event ran in that window. If the hit matches a test event, note it as lab traffic and leave it out of the real activity counts, so a test run is not read as an incident.
+
 ---
 
 ## 🧰 Tools Used
