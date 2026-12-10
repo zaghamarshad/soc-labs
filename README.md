@@ -201,6 +201,10 @@ A lab held for a missing test event is honest work in progress, not a finished l
 
 A hit that shows up only on the test host is often the test event itself or other lab traffic, not real activity. Before counting it, check the host, the time, and whether a test event ran in that window. If the hit matches a test event, note it as lab traffic and leave it out of the real activity counts, so a test run is not read as an incident.
 
+## Noting how long a detection took to fire
+
+In a home lab the log can arrive after the event. Splunk may index an event a few minutes after it happened, so a search run too soon can miss it and look like the detection failed. When a test event is run, note two times in the write-up: when the event happened on the host, and when the search first found it. If the gap is more than a minute or two, say so, and rerun the same search later before calling the detection broken. A detection that fires late because of indexing is a different problem from one that never fires, and the write-up should show which one it was.
+
 ---
 
 ## 🧰 Tools Used
