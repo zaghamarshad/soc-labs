@@ -205,6 +205,10 @@ A hit that shows up only on the test host is often the test event itself or othe
 
 In a home lab the log can arrive after the event. Splunk may index an event a few minutes after it happened, so a search run too soon can miss it and look like the detection failed. When a test event is run, note two times in the write-up: when the event happened on the host, and when the search first found it. If the gap is more than a minute or two, say so, and rerun the same search later before calling the detection broken. A detection that fires late because of indexing is a different problem from one that never fires, and the write-up should show which one it was.
 
+## Checking the clock on the log source
+
+A host with a wrong clock makes every time based check harder. Events can land outside the search window, and a hit can look earlier or later than the activity around it. Before a lab run, check the host time against a known good time and note any offset in the write-up. If the offset is more than a minute, fix the clock or widen the search window by that amount and say so, so a timing problem is not read as a detection problem.
+
 ---
 
 ## 🧰 Tools Used
