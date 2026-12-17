@@ -209,6 +209,10 @@ In a home lab the log can arrive after the event. Splunk may index an event a fe
 
 A host with a wrong clock makes every time based check harder. Events can land outside the search window, and a hit can look earlier or later than the activity around it. Before a lab run, check the host time against a known good time and note any offset in the write-up. If the offset is more than a minute, fix the clock or widen the search window by that amount and say so, so a timing problem is not read as a detection problem.
 
+## Checking the account behind a hit
+
+A detection hit names an account, but the account alone does not say whether the activity was expected. Before calling a hit real, check what kind of account it is, whether it is a person or a service account, and whether that account normally works on that host at that time of day. Note the logon type when the event carries one. A service account doing its usual job on its usual host reads very differently from the same account appearing on a workstation it never touches, and the write-up should show which one it was.
+
 ---
 
 ## 🧰 Tools Used
