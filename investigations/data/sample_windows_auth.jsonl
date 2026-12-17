@@ -1,0 +1,35 @@
+{"time": "2026-12-16T08:00:11", "event_id": 4624, "user": "z.arshad", "src_ip": "192.168.56.21", "logon_type": 2, "workstation": "LAB-WS01", "sample": true}
+{"time": "2026-12-16T08:01:11", "event_id": 4624, "user": "lab.user1", "src_ip": "192.168.56.22", "logon_type": 2, "workstation": "LAB-WS01", "sample": true}
+{"time": "2026-12-16T08:02:11", "event_id": 4624, "user": "lab.user2", "src_ip": "192.168.56.23", "logon_type": 2, "workstation": "LAB-WS01", "sample": true}
+{"time": "2026-12-16T08:03:11", "event_id": 4624, "user": "svc_backup", "src_ip": "192.168.56.30", "logon_type": 2, "workstation": "LAB-WS01", "sample": true}
+{"time": "2026-12-16T08:14:02", "event_id": 4625, "user": "lab.user1", "src_ip": "192.168.56.22", "logon_type": 2, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T08:14:40", "event_id": 4624, "user": "lab.user1", "src_ip": "192.168.56.22", "logon_type": 2, "workstation": "LAB-WS02", "sample": true}
+{"time": "2026-12-16T09:10:00", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:07", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:14", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:21", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:28", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:35", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:42", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:49", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:10:56", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:03", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:10", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:17", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:24", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:31", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:38", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:45", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:52", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:11:59", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:06", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:13", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:20", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:27", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:34", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:41", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:48", "event_id": 4625, "user": "administrator", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:12:55", "event_id": 4625, "user": "z.arshad", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:13:02", "event_id": 4625, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "failure_reason": "0xC000006A bad password", "sample": true}
+{"time": "2026-12-16T09:14:05", "event_id": 4624, "user": "lab.user2", "src_ip": "192.168.96.50", "logon_type": 3, "workstation": "LAB-WS03", "sample": true}
+{"time": "2026-12-16T09:14:31", "event_id": 4672, "user": "lab.user2", "src_ip": "192.168.96.50", "note": "special privileges assigned (sample)", "sample": true}
