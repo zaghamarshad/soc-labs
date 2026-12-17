@@ -1,0 +1,14 @@
+$ python3 soar_webhook.py serve --port 8765 --audit audit.jsonl
+$ python3 soar_webhook.py demo
+INC-0001 password_spray severity=high
+  password spray from 192.168.96.50: 27 failures against 3 accounts in 10 minutes, then success for lab.user2. Treat as credential compromise until disproven.
+  pending: [('disable_account', 'lab.user2'), ('block_ip', '192.168.96.50')]
+INC-0002 suspicious_powershell severity=high
+  PowerShell on LAB-WS02 scored 110. Decoded: IEX (New-Object Net.WebClient). 2 correlated events.
+  pending: [('isolate_host', 'LAB-WS02')]
+INC-0003 suricata_flood_scan severity=high
+  Network attack pattern from 192.168.96.50 against 192.168.56.10: 140 SYN flood alerts in 60s plus 24-port scan.
+  pending: [('block_ip', '192.168.96.50')]
+$ python3 soar_webhook.py approve INC-0001 disable_account lab.user2   # simulated execution, audit logged
+$ python3 soar_webhook.py deny INC-0002 isolate_host LAB-WS02          # stays blocked, audit logged
+$ python3 soar_webhook.py pending                                      # block_ip x2 still pending, default deny

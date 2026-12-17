@@ -49,6 +49,24 @@ python3 tests/test_agentic_soc.py
 
 Example output: `examples/agent-runs.txt`. Guardrails: `GUARDRAILS.md`.
 
+## SOAR ingestion simulation (webhook)
+
+`soar_webhook.py` simulates Splunk SOAR container ingestion:
+alert webhook -> container + artifacts -> agent verdict -> auto
+ticket/notify -> containment queued behind human approval,
+default deny, hash-chained audit. Shuffle-shaped payloads also
+accepted. Splunk SOAR block-by-block playbook designs and SPL
+correlation searches: `splunk-soar/`. Patterns: `SOAR-SKILLS.md`.
+
+```
+python3 soar_webhook.py serve --port 8765 --audit audit.jsonl
+python3 soar_webhook.py demo
+python3 soar_webhook.py pending
+python3 soar_webhook.py approve INC-0001 disable_account lab.user2
+python3 soar_webhook.py deny INC-0002 isolate_host LAB-WS02
+python3 tests/test_soar_webhook.py
+```
+
 ## Skills map
 
 - SOAR: playbook design, approval gates, Shuffle workflow definitions
@@ -56,11 +74,16 @@ Example output: `examples/agent-runs.txt`. Guardrails: `GUARDRAILS.md`.
 - Detection engineering: sliding-window detectors, correlation, tuning
 - AI triage supervision: agent verdicts, audit trail, human-in-the-loop
   containment, prompt injection caution for log data
-- Python automation: agents, runner, tests (10/10 passing)
+- Python automation: agents, runner, webhook receiver, tests (20/20 passing)
+- Splunk SOAR design: containers, artifacts, action/decision/prompt
+  blocks, ES adaptive response ingestion, SPL correlation searches
 
 ## Honest scope
 
 Home-lab agentic SOC and SOAR playbooks on labelled sample telemetry.
-Not professional SOAR, EDR, or SOC operations experience. Next
-milestone: live Splunk log validation with screenshots, then Shuffle
-running the playbooks against a real webhook.
+Not professional SOAR, EDR, or SOC operations experience, and not
+hands-on Splunk SOAR platform experience: designs are mapped to
+Splunk SOAR concepts and simulated in Python. Next milestones: live
+Splunk log validation with screenshots, rebuild playbooks in Splunk
+SOAR Community Edition (free, 100 actions/day, account + Linux VM
+required) and run them there.

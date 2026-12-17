@@ -1,0 +1,58 @@
+/* Splunk correlation searches that would trigger each SOAR playbook.
+   Home-lab design. Run in Splunk Enterprise / Enterprise Security as
+   correlation searches with adaptive response action "Send to SOAR".
+   Indexes/sourcetypes are lab names; map to CIM in production. */
+
+/* 1. Password spray -> playbook-password-spray
+   Many 4625 failures, several distinct users, one source, 10 min,
+   then flag success-after-failures. Mirrors detect_auth() windows. */
+index=wineventlog sourcetype="WinEventLog:Security" EventCode=4625
+| bin _time span=10m
+| stats count AS failures, dc(user) AS distinct_users,
+        values(user) AS users BY _time, src_ip
+| where failures >= 20 AND distinct_users >= 3
+| join type=left src_ip
+    [ search index=wineventlog sourcetype="WinEventLog:Security"
+        EventCode=4624
+      | stats values(user) AS success_users BY src_ip ]
+| eval scenario="password_spray",
+       severity=if(isnotnull(success_users), "high", "medium")
+| table _time, scenario, severity, src_ip, failures, distinct_users,
+        users, success_users
+
+/* 2. Suspicious PowerShell -> playbook-suspicious-powershell
+   Office parent, hidden window, encoded command, no profile.
+   Score in SPL the same signals detect_powershell() scores. */
+index=sysmon sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+  EventCode=1 Image="*\\powershell.exe"
+| eval score=0,
+       score=score+if(match(ParentImage, "(?i)WINWORD|EXCEL|OUTLOOK"), 30, 0),
+       score=score+if(match(CommandLine, "(?i)-w(indowstyle)?\s+hidden"), 20, 0),
+       score=score+if(match(CommandLine, "(?i)-e(nc|ncodedcommand)?\s+[A-Za-z0-9+/=]{20,}"), 20, 0),
+       score=score+if(match(CommandLine, "(?i)-nop(rofile)?\b"), 10, 0)
+| where score >= 60
+| eval scenario="suspicious_powershell", severity="high"
+| table _time, scenario, severity, host, user, ParentImage,
+        CommandLine, score
+
+/* Corroboration search: ScriptBlock 4104 download cradle. */
+index=wineventlog sourcetype="WinEventLog:Microsoft-Windows-PowerShell/Operational"
+  EventCode=4104 ("DownloadString" OR "Net.WebClient" OR "IEX")
+| table _time, host, user, ScriptBlockText
+
+/* 3. Suricata SYN flood + port scan -> playbook-suricata-flood-scan
+   Alert burst in 60s grouped by source/destination, plus distinct
+   destination ports. Mirrors detect_suricata() windows. */
+index=suricata sourcetype=suricata alert.signature="*SYN Flood*"
+| bin _time span=1m
+| stats count AS alerts BY _time, src_ip, dest_ip
+| where alerts >= 100
+| eval scenario="suricata_flood_scan", severity="high"
+| table _time, scenario, severity, src_ip, dest_ip, alerts
+
+index=suricata sourcetype=suricata event_type=flow
+| bin _time span=5m
+| stats dc(dest_port) AS distinct_dest_ports,
+        values(dest_port) AS ports BY _time, src_ip, dest_ip
+| where distinct_dest_ports >= 20
+| table _time, src_ip, dest_ip, distinct_dest_ports, ports
