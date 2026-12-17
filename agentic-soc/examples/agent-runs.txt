@@ -1,0 +1,15 @@
+== password_spray: severity=high
+password spray from 192.168.96.50: 27 failures against 3 accounts in 10 minutes, then success for lab.user2. Treat as credential compromise until disproven.
+recommended: [{"action": "disable_account", "target": "lab.user2", "reason": "success after password spray"}, {"action": "block_ip", "target": "192.168.96.50", "reason": "password spray source"}]
+audit steps: ['ingest', 'detect', 'enrich', 'timeline', 'reason', 'verdict', 'recommend_containment', 'recommend_containment']
+== suspicious_powershell: severity=high
+PowerShell on LAB-WS02 scored 110 (encoded_command, hidden_window, no_profile, office_parent_process, download_cradle). Decoded: IEX (New-Object Net.WebClient). 2 correlated events. Office-spawned encoded PowerShell with network activity is consistent with a download cradle; isolate pending review.
+recommended: [{"action": "isolate_host", "target": "LAB-WS02", "reason": "suspicious PowerShell execution"}]
+audit steps: ['ingest', 'detect', 'timeline', 'reason', 'verdict', 'recommend_containment']
+== suricata_flood_scan: severity=high
+Network attack pattern from 192.168.96.50 against 192.168.56.10: 140 SYN flood alerts in 60s plus 24-port scan. No replies observed, so impact appears limited to noise and resource use, but source should be blocked and reviewed.
+recommended: [{"action": "block_ip", "target": "192.168.96.50", "reason": "SYN flood and port scan source"}]
+audit steps: ['ingest', 'detect', 'enrich', 'enrich', 'timeline', 'reason', 'verdict', 'recommend_containment']
+== password_spray: executed=['create_ticket', 'notify'] blocked=[('disable_account', 'lab.user2'), ('block_ip', '192.168.96.50')]
+== suspicious_powershell: executed=['create_ticket', 'notify'] blocked=[('isolate_host', 'LAB-WS02')]
+== suricata_flood_scan: executed=['create_ticket', 'notify'] blocked=[('block_ip', '192.168.96.50')]

@@ -1,0 +1,36 @@
+{
+  "name": "agentic-soc-suricata_flood_scan",
+  "description": "Block flood/scan source. Home lab, sample telemetry. Containment requires human approval in Shuffle (user input node) before execution.",
+  "shuffle_compatible": true,
+  "trigger": {
+    "type": "webhook",
+    "source": "investigation agent verdict"
+  },
+  "actions": [
+    {
+      "id": "step_1",
+      "action": "create_ticket",
+      "app": "TheHive",
+      "label": "Create ticket: Suricata flood/scan",
+      "requires_human_approval": false,
+      "simulated_in_lab_runner": true
+    },
+    {
+      "id": "step_2",
+      "action": "notify",
+      "app": "Slack",
+      "label": "Notify SOC channel",
+      "requires_human_approval": false,
+      "simulated_in_lab_runner": true
+    },
+    {
+      "id": "step_3",
+      "action": "block_ip",
+      "app": "Firewall",
+      "label": "Block attack source IP (APPROVAL REQUIRED)",
+      "requires_human_approval": true,
+      "simulated_in_lab_runner": true
+    }
+  ],
+  "guardrails": "Default deny containment without approval. Audit every step. Log data is untrusted input."
+}
