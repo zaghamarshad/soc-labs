@@ -78,8 +78,12 @@ goes to L2 immediately with source, accounts, and timeline attached.
 ## Detection rule
 As SPL above, threshold 10 failures / 10 minutes / source, severity medium,
 auto-raise to high when a 4624 from the same source follows within 30
-minutes. Python mirror executed: `detect_auth` returned exactly one finding,
-27 failures, pattern password spray, success lab.user2, severity high.
+minutes. Python detector executed: `detect_auth` enforces the 10-minute
+window with sliding-window logic (only failures inside the densest
+10-minute window count) and returned exactly one finding, 27 failures
+in the 09:10:00-09:13:02 window, pattern password spray, success
+lab.user2, severity high. Tests cover failures spread beyond the
+window, the inclusive 10-minute boundary, and multiple sources.
 
 ## Tuning and false positives
 - Service accounts with stale passwords fail in bursts after a password

@@ -12,9 +12,13 @@ lab (Sysmon and Windows logs into Splunk) for repeat runs on live lab hosts.
 ## Alert trigger
 Scored detection, threshold 50: encoded command 30, hidden window 20,
 Office parent process 25, download cradle 30, execution-policy bypass 10,
-no-profile 5. Sample run fired once: LAB-WS02, lab.user1, score 80
-(encoded, hidden, no-profile, Word parent). The matching 4104 ScriptBlock
-event scored 30 alone, below threshold, and is used as corroboration.
+no-profile 5. Sample run fired once: LAB-WS02, lab.user1, score 110.
+The Sysmon Event 1 anchor scored 80 (encoded, hidden, no-profile, Word
+parent); the detector then correlated the 4104 ScriptBlock event
+4 seconds later on the same host, adding the download-cradle signal
+(30), and attached the Sysmon Event 3 outbound connection 9 seconds
+after the anchor as correlated evidence. A lone 4104 scores 30, below
+threshold, and does not alert on its own.
 
 ## Hypothesis
 A document macro or lure launched PowerShell to fetch a second stage,
@@ -56,7 +60,7 @@ DeviceProcessEvents
 - 08:30 LAB-WS01 admin PowerShell from explorer.exe, plain Get-Service.
   Score 0, correctly silent. This is the benign baseline.
 - 08:41:00 LAB-WS02 WINWORD.EXE spawns powershell.exe, hidden, no-profile,
-  encoded command. Score 80, alert.
+  encoded command. Anchor score 80.
 - 08:41:04 4104 ScriptBlock shows the decoded intent:
   IEX (New-Object Net.WebClient).DownloadString(...) in sample text.
 - 08:41:09 Sysmon Event 3, powershell.exe to 198.51.100.23 port 80.
@@ -83,10 +87,12 @@ command, destination, and host timeline.
 
 ## Detection rule
 Scored rule as above, threshold 50, so one admin habit never alerts alone.
-Python mirror executed: one finding, LAB-WS02 score 80; admin and backup
-events silent. Known gap found in testing: the 4104 event alone scores 30,
-so correlation by host and time window is required to attach ScriptBlock
-evidence to the process alert instead of alerting on it separately.
+Python detector executed: one finding, LAB-WS02 score 110, with the 4104
+ScriptBlock and Event 3 network events automatically correlated by host,
+user, and a 120-second window after the process-creation anchor; admin
+and backup events silent. Tests cover correlation failing on a different
+host, the inclusive 120-second boundary, and a lone 4104 staying below
+threshold.
 
 ## Tuning and false positives
 - Software deployment tools spawn hidden PowerShell; allowlist by parent

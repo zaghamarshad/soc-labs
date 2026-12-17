@@ -87,8 +87,13 @@ plus scan from one external source goes to L2/network team with rate,
 duration, target service, and whether the service stayed up.
 
 ## Detection rule
-Burst rule and scan rule as SPL above. Python mirror executed: both
-findings returned, 140 alerts and 24 ports, ICMP baseline silent.
+Burst rule and scan rule as SPL above. Python detector executed: both
+findings returned, 140 alerts inside one minute grouped by source and
+destination (192.168.96.50 to 192.168.56.10) and 24 ports to the same
+destination, ICMP baseline silent. The one-minute window is enforced
+with sliding-window logic; tests cover alerts spread beyond one minute,
+the inclusive 60-second boundary, destination grouping, and multiple
+sources.
 Thresholds sit well above the Suricata rule's own 20-in-10-seconds trigger
 so the SIEM alert means sustained activity, not one rule trip.
 
