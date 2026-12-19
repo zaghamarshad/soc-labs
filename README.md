@@ -1,32 +1,50 @@
-# 🛡️ SOC & Blue Team Labs
+# SOC & Blue Team Labs
 
-This repository contains hands-on SOC analyst labs focused on:
-- Log analysis
-- Threat detection
-- Incident response
-- Splunk SPL queries
+Hands-on SOC analyst labs by Zagham Arshad: detection engineering,
+log analysis, threat hunting, and incident response, built in a home lab
+(Windows Server and Active Directory, Sysmon, Suricata, Splunk).
+Sample telemetry is labelled as sample wherever it is used; no production
+incidents or employer data are claimed anywhere in this repo.
 
-All labs are based on real-world SOC scenarios.
+## Featured work
 
----
+### SOC investigations
 
-## 📂 Lab Categories
+Three documented investigations with exact queries, log sources, and
+tested detection code, so each result can be rerun and checked:
 
-### 🔍 Splunk Detections
-- [DoS detection using firewall logs](splunk/DoS%20Detection%20Using%20Firewall.md)
-- Brute force login detection
-- Suspicious PowerShell activity
-- Persistence techniques
+1. [Windows authentication failures](investigations/01-windows-authentication-failure-investigation.md)
+   Password spray across three accounts with a success after failures.
+   Event IDs 4625/4624/4672, Splunk SPL and Sentinel KQL, escalation on
+   success-after-failures.
+2. [Suspicious PowerShell](investigations/02-suspicious-powershell-investigation.md)
+   Word spawns hidden encoded PowerShell with a download cradle and an
+   outbound connection. Sysmon 1/3 and ScriptBlock 4104, scored detection.
+3. [Suricata network alert](investigations/03-suricata-network-intrusion-alert-investigation.md)
+   SYN flood burst plus port scan, eve.json into Splunk.
 
-### 🚨 Incident Response
-- Ransomware investigation
-- Malware execution analysis
+Start with the [investigations overview](investigations/README.md),
+including how to run the detectors and their tests (20/20 passing,
+verified 2026-12-16, benign baselines silent).
 
-### 🕵️ Threat Hunting
-- Registry-based persistence
-- Abnormal process behavior
+### Agentic SOC and SOAR simulation
 
----
+[Agentic SOC lab](agentic-soc/README.md): investigation agents plus SOAR
+playbooks built on the three investigations above. Agents investigate and
+recommend; containment actions (disable account, isolate host, block IP)
+sit behind a human approval gate, default deny, with a hash-chained audit
+log. This is home-lab simulation and playbook design, labelled as such:
+nothing real is disabled, isolated, or blocked. Includes importable
+Shuffle workflow definitions and
+[Splunk SOAR playbook designs with SPL correlation searches](agentic-soc/splunk-soar/).
+
+## Earlier labs
+
+- Splunk detections: [DoS detection using firewall logs](splunk/DoS%20Detection%20Using%20Firewall.md),
+  [brute force login detection](splunk/brute-force-detection.md),
+  [suspicious PowerShell activity](splunk/powershell-suspicious-activity.md)
+- Threat hunting: [registry-based persistence](threat-hunting/registry-persistence.md)
+- Incident response: [ransomware investigation](incident-response/ransomware-investigation.md)
 
 ## How to read a lab
 
