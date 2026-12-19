@@ -231,6 +231,10 @@ A host with a wrong clock makes every time based check harder. Events can land o
 
 A detection hit names an account, but the account alone does not say whether the activity was expected. Before calling a hit real, check what kind of account it is, whether it is a person or a service account, and whether that account normally works on that host at that time of day. Note the logon type when the event carries one. A service account doing its usual job on its usual host reads very differently from the same account appearing on a workstation it never touches, and the write-up should show which one it was.
 
+## Checking the parent process behind a hit
+
+A process name on its own can mislead. The same tool can be part of normal admin work or part of an attack chain, and the parent process often tells which one it is. Before calling a hit real, check what started the process, the command line it ran with, and whether that parent normally launches it on that host. Note the parent in the write-up next to the hit. A shell spawned by a document reader reads very differently from the same shell opened by the user, and that difference should be visible to anyone rerunning the lab.
+
 ---
 
 ## 🧰 Tools Used
