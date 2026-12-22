@@ -8,6 +8,8 @@ incidents or employer data are claimed anywhere in this repo.
 
 ## Featured work
 
+Every finished detection in one table: [DETECTIONS.md](DETECTIONS.md).
+
 ### SOC investigations
 
 Three documented investigations with exact queries, log sources, and
@@ -40,11 +42,7 @@ Shuffle workflow definitions and
 
 ## Earlier labs
 
-- Splunk detections: [DoS detection using firewall logs](splunk/DoS%20Detection%20Using%20Firewall.md),
-  [brute force login detection](splunk/brute-force-detection.md),
-  [suspicious PowerShell activity](splunk/powershell-suspicious-activity.md)
-- Threat hunting: [registry-based persistence](threat-hunting/registry-persistence.md)
-- Incident response: [ransomware investigation](incident-response/ransomware-investigation.md)
+- Splunk detections: [DoS detection using firewall logs](splunk/DoS%20Detection%20Using%20Firewall.md)
 
 ## How to read a lab
 
