@@ -233,6 +233,10 @@ A detection hit names an account, but the account alone does not say whether the
 
 A process name on its own can mislead. The same tool can be part of normal admin work or part of an attack chain, and the parent process often tells which one it is. Before calling a hit real, check what started the process, the command line it ran with, and whether that parent normally launches it on that host. Note the parent in the write-up next to the hit. A shell spawned by a document reader reads very differently from the same shell opened by the user, and that difference should be visible to anyone rerunning the lab.
 
+## Checking the destination behind a network hit
+
+A network hit names a destination, but the destination alone does not say whether the traffic was expected. Before calling a hit real, check what the domain or address belongs to, whether that host normally talks to it, and whether the traffic pattern fits the service, such as a short lookup or a long steady transfer. Note the destination and the port in the write-up next to the hit. A known update service contacted at its usual time reads very differently from a first seen address contacted again and again at a fixed interval, and that difference should be visible to anyone rerunning the lab.
+
 ---
 
 ## 🧰 Tools Used
