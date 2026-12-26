@@ -244,3 +244,12 @@ A network hit names a destination, but the destination alone does not say whethe
 - Windows Event Logs
 - Sysmon
 - Kali Linux
+
+## Checking the file behind a hit
+
+When a hit names a file, check the file itself before treating the hit as settled:
+
+- Note the full path, the file name, and the hash if the log carries one.
+- Check who signed the file and whether that signer normally ships software to this host.
+- Look at when the file first appeared on the host and what process wrote it.
+- Record the hash with the write-up, so the same file on another host can be matched without guessing from the name alone.
