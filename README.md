@@ -253,3 +253,7 @@ When a hit names a file, check the file itself before treating the hit as settle
 - Check who signed the file and whether that signer normally ships software to this host.
 - Look at when the file first appeared on the host and what process wrote it.
 - Record the hash with the write-up, so the same file on another host can be matched without guessing from the name alone.
+
+## Checking the command line behind a hit
+
+When a hit names a process, read the full command line before treating the hit as settled. Check the arguments, any file path or address inside them, and whether the same command runs on other hosts at the same time of day. A familiar program name with unusual arguments reads very differently from the same program doing its usual job, and the exact command line is what another analyst needs to search for the same activity elsewhere. Record it in the write-up as seen, with any real user names or tokens removed.
