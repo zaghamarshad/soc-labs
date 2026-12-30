@@ -257,3 +257,7 @@ When a hit names a file, check the file itself before treating the hit as settle
 ## Checking the command line behind a hit
 
 When a hit names a process, read the full command line before treating the hit as settled. Check the arguments, any file path or address inside them, and whether the same command runs on other hosts at the same time of day. A familiar program name with unusual arguments reads very differently from the same program doing its usual job, and the exact command line is what another analyst needs to search for the same activity elsewhere. Record it in the write-up as seen, with any real user names or tokens removed.
+
+## Checking the logon session behind a hit
+
+When a hit names an account, check the logon session it ran under before treating the hit as settled. Note the logon ID when the event carries one, and use it to pull the other events from the same session, such as the logon itself, the source address, and any logoff. Activity that sits inside one short session from an unusual source reads differently from the same activity spread across a normal working day, and grouping by session keeps separate logons by the same account from being read as one chain.
